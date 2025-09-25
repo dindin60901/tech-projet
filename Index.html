@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的遊戲工程師主頁</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts - Bungee 字體，營造遊戲風格 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <style>
+        /* 定義自訂的動畫效果 */
+        @keyframes popIn {
+            0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .pop-in {
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+
+        @keyframes pulseShadow {
+            0%, 100% { box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+            50% { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        }
+
+        .pulse-shadow {
+            animation: pulseShadow 2s infinite;
+        }
+
+        /* 自定義滾動條樣式 (針對 Webkit 瀏覽器) */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+
+    <!-- 主要容器：卡片式佈局，包含個人資訊和連結 -->
+    <div class="bg-gray-800 rounded-3xl p-8 max-w-2xl w-full text-center shadow-2xl pulse-shadow transform transition-transform duration-300 hover:scale-105">
+
+        <!-- 大頭貼區域 -->
+        <div class="mb-6 pop-in delay-200">
+            <!-- 這裡可以使用你的大頭貼圖片網址 -->
+            <img class="w-24 h-24 sm:w-32 sm:h-32 rounded-full mx-auto border-4 border-yellow-400 object-cover shadow-lg" src="https://placehold.co/128x128/FFD700/000000?text=Avatar" alt="個人大頭貼">
+        </div>
+
+        <!-- 姓名與專業稱號 -->
+        <div class="mb-8 pop-in delay-300">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-yellow-400 mb-2" style="font-family: 'Bungee', sans-serif;">JOHN DOE</h1>
+            <p class="text-lg text-gray-400 font-semibold">遊戲工程師 | 自動化技術 | 量化交易</p>
+        </div>
+
+        <!-- 社群媒體連結區塊 -->
+        <div class="flex justify-center space-x-6 mb-12 pop-in delay-400">
+            <!-- GitHub 連結 -->
+            <a href="https://github.com/yourusername" target="_blank" class="text-gray-300 hover:text-green-500 transition-colors duration-300">
+                <i class="fab fa-github fa-2x"></i>
+            </a>
+            <!-- Email 連結 -->
+            <a href="mailto:youremail@example.com" class="text-gray-300 hover:text-blue-500 transition-colors duration-300">
+                <i class="fas fa-envelope fa-2x"></i>
+            </a>
+            <!-- LinkedIn 連結 -->
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">
+                <i class="fab fa-linkedin fa-2x"></i>
+            </a>
+        </div>
+
+        <!-- 類似 Linktree 的圖片連結區塊 (Instagram風格) -->
+        <div class="pop-in delay-500">
+            <h2 class="text-2xl font-bold text-gray-200 mb-6">我的作品集</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- 圖片連結 1 -->
+                <a href="https://www.instagram.com/p/1/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/2C3E50/EAECEE?text=Project+A" alt="作品 A">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 A 簡介</span>
+                    </div>
+                </a>
+                <!-- 圖片連結 2 -->
+                <a href="https://www.instagram.com/p/2/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/34495E/EAECEE?text=Project+B" alt="作品 B">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 B 簡介</span>
+                    </div>
+                </a>
+                <!-- 圖片連結 3 -->
+                <a href="https://www.instagram.com/p/3/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/414868/EAECEE?text=Project+C" alt="作品 C">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 C 簡介</span>
+                    </div>
+                </a>
+                <!-- 圖片連結 4 -->
+                <a href="https://www.instagram.com/p/4/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/5E4141/EAECEE?text=Project+D" alt="作品 D">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 D 簡介</span>
+                    </div>
+                </a>
+                <!-- 圖片連結 5 -->
+                <a href="https://www.instagram.com/p/5/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/54415E/EAECEE?text=Project+E" alt="作品 E">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 E 簡介</span>
+                    </div>
+                </a>
+                <!-- 圖片連結 6 -->
+                <a href="https://www.instagram.com/p/6/" target="_blank" class="group relative block overflow-hidden rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105">
+                    <img class="w-full h-full object-cover rounded-xl" src="https://placehold.co/400x400/415E5E/EAECEE?text=Project+F" alt="作品 F">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-sm font-semibold p-2 rounded-lg bg-gray-900 bg-opacity-70">作品 F 簡介</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
